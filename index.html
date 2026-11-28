@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>Shaxsiy sarmoya va oylik hisob-kitob</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bosh sahifa">
+        <span class="brand-mark">h</span>
+        <span>hisob<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy-note"><span class="privacy-dot"></span> Ma’lumotlar faqat qurilmangizda saqlanadi</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Yorug‘ rejimni yoqish" title="Yorug‘ rejimga o‘tish">☀</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow" id="today-label">SHAXSIY MOLIYA</p>
+        <h1>Shaxsiy sarmoya<br class="mobile-break"> va oylik hisob-kitob</h1>
+        <p class="intro-copy">Kirim va xarajatlaringizni bir joyda, o‘z qo‘lingiz bilan nazorat qiling.</p>
+      </div>
+      <div class="intro-decoration" aria-hidden="true"><span>+</span><span>−</span><span>↗</span></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Joriy oylik ko‘rsatkichlar">
+      <article class="summary-card balance-card">
+        <div class="summary-top"><span>Joriy sarmoya / qoldiq</span><span class="summary-icon">◈</span></div>
+        <strong class="summary-value" id="balance-total">0 so‘m</strong>
+        <span class="summary-caption" id="balance-caption">Joriy oy: daromad − xarajat</span>
+      </article>
+      <article class="summary-card">
+        <div class="summary-top"><span>Oylik daromad</span><span class="summary-icon income-icon">↙</span></div>
+        <strong class="summary-value" id="income-total">0 so‘m</strong>
+        <span class="summary-caption" id="income-caption">Joriy oyda olingan</span>
+      </article>
+      <article class="summary-card">
+        <div class="summary-top"><span>Oylik sarf-xarajat</span><span class="summary-icon expense-icon">↗</span></div>
+        <strong class="summary-value" id="expense-total">0 so‘m</strong>
+        <span class="summary-caption" id="expense-caption">Joriy oyda sarflangan</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel entry-panel" aria-labelledby="entry-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">QO‘LDA KIRITISH</p>
+            <h2 id="entry-title">Yangi yozuv</h2>
+          </div>
+          <span class="heading-mark">✳</span>
+        </div>
+        <div class="entry-tabs" id="entry-tabs" role="group" aria-label="Yozuv turini tanlang">
+          <button class="entry-tab active income-tab" type="button" data-entry-type="income">＋ Oylik / kirim qo‘shish</button>
+          <button class="entry-tab expense-tab" type="button" data-entry-type="expense">− Xarajat qo‘shish</button>
+        </div>
+        <form id="entry-form">
+          <input id="entry-id" type="hidden">
+          <input id="entry-type" type="hidden" value="income">
+          <label class="field-label" for="entry-name">Nima uchun / Nomi</label>
+          <input class="field-control" id="entry-name" type="text" maxlength="100" placeholder="Masalan, oylik maosh yoki tushlik" autocomplete="off" required>
+          <label class="field-label" for="entry-amount">Summa (so‘m)</label>
+          <div class="amount-wrap">
+            <input class="field-control" id="entry-amount" type="number" min="1" step="1" placeholder="Masalan, 1 500 000" inputmode="numeric" required>
+            <span>so‘m</span>
+          </div>
+          <label class="field-label" for="entry-date">Sana</label>
+          <input class="field-control" id="entry-date" type="date" required>
+          <div class="form-actions">
+            <button class="button button-primary" id="save-entry" type="submit">Saqlash <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet hidden" id="cancel-edit" type="button">Tahrirlashni bekor qilish</button>
+          </div>
+        </form>
+        <p class="form-footnote"><span>⌑</span> Ma’lumotlaringiz shaxsiy va xavfsiz saqlanadi.</p>
+      </section>
+
+      <section class="panel report-panel" aria-labelledby="report-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OYLIK YAKUN</p>
+            <h2 id="report-title">Oy oxiri hisoboti</h2>
+          </div>
+          <span class="report-mark">▤</span>
+        </div>
+        <label class="month-label" for="month-select">Oy tanlash</label>
+        <input class="field-control month-input" type="month" id="month-select">
+        <div class="report-lines">
+          <div class="report-line"><span>Jami olingan oylik / daromad</span><strong id="report-income">0 so‘m</strong></div>
+          <div class="report-line"><span>Jami sarflangan pul</span><strong id="report-expense">0 so‘m</strong></div>
+        </div>
+        <div class="net-result" id="net-result">
+          <div><span>Sof foyda / sarmoyaga qolgan</span><small id="report-status">Tanlangan oy yakuni</small></div>
+          <strong id="report-net">0 so‘m</strong>
+        </div>
+        <button class="button button-copy" id="copy-report" type="button"><span aria-hidden="true">▣</span> Hisobotni nusxalash</button>
+      </section>
+    </div>
+
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <div class="section-heading history-heading">
+        <div>
+          <p class="eyebrow">KIRIM VA CHIQIMLAR</p>
+          <h2 id="history-title">Barcha yozuvlar</h2>
+        </div>
+        <span class="history-month-note" id="history-month-note">Tanlangan oy bo‘yicha</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>SANA</th><th>NOMI</th><th>TURI</th><th class="amount-column">SUMMA</th><th class="actions-column">AMALLAR</th></tr>
+          </thead>
+          <tbody id="history-list"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon">⌑</span>
+        <strong>Hozircha yozuvlar yo‘q.</strong>
+        <p>Yuqoridan oylik yoki xarajatingizni qo‘shing.</p>
+      </div>
+      <div class="history-footer"><span id="record-count">0 ta yozuv</span><span>Hisob-kitoblaringiz shu qurilmada qoladi.</span></div>
+    </section>
+    <footer class="footer">Oddiy hisob-kitob. Aniqroq reja. <span>Shaxsiy moliyangiz — o‘z nazoratingizda.</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
